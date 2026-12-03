@@ -103,8 +103,11 @@ class UploadController extends Controller
         return view('uploads.index', ['uploads' => $uploads]);
     }
 
-        public function update($id, Request $request)
-    {           if ($upload->sent_at) {
+            public function update($id, Request $request)
+    {
+        $upload = auth()->user()->partner->uploads()->findOrFail($id);
+
+        if ($upload->sent_at) {
             abort(403, 'Filen er sendt og kan ikke ændres.');
         }
         $upload = auth()->user()->partner->uploads()->findOrFail($id);
