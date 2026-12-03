@@ -7,7 +7,7 @@
 <body>
     <h1>Forhåndsvisning: {{ $upload->filename }}</h1>
 
-    <p><a href="{{ route('uploads.create') }}">Upload en ny fil</a> | <a href="/">Forsiden</a></p>
+        <p><a href="{{ route('uploads.create') }}">Upload en ny fil</a> | <a href="{{ route('uploads.index') }}">Mine uploads</a> | <a href="/">Forsiden</a></p>
 
     @if (session('success'))
         <p style="color: green;">{{ session('success') }}</p>

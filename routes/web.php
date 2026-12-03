@@ -22,4 +22,5 @@ Route::middleware('auth')->group(function () {
     Route::get('/uploads/{id}', [UploadController::class, 'show'])->name('uploads.show');
     Route::put('/uploads/{id}', [UploadController::class, 'update'])->name('uploads.update');
     Route::post('/uploads/{id}/send', [UploadController::class, 'send'])->name('uploads.send');
+    Route::get('/uploads', [UploadController::class, 'index'])->name('uploads.index');
 });

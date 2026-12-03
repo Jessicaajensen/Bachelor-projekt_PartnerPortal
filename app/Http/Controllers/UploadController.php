@@ -51,7 +51,11 @@ class UploadController extends Controller
                     'data' => $row,
                 ]);
             }
+
+            
         }
+
+        
 
         // Herefter bruges rækkerne fra databasen, så rettelser kan gemmes
         $dbRows = $upload->rows()->orderBy('row_number')->get();
@@ -90,6 +94,13 @@ class UploadController extends Controller
             'tab' => $tab,
             'visible' => array_slice($visible, 0, 100),
         ]);
+    }
+
+        public function index()
+    {
+        $uploads = auth()->user()->partner->uploads()->latest()->get();
+
+        return view('uploads.index', ['uploads' => $uploads]);
     }
 
         public function update($id, Request $request)
