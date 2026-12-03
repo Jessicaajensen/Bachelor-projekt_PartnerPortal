@@ -1,0 +1,7 @@
+sku;name;brand;ean;recommended_price
+MIX-001;Gyldigt ur;Nordlys;2003000000001;1999,50
+MIX-002;Ur uden mærke;;2003000000002;2499,00
+MIX-003;Gyldigt ur nummer to;Nordlys;2003000000003;2999,00
+MIX-004;Ur med kort EAN;Nordlys;200300000004;3499,00
+MIX-003;Ur med dublet-SKU;Nordlys;2003000000005;3999,00
+MIX-006;Ur med forkert pris;Nordlys;2003000000006;gratis
