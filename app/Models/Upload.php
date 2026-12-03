@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Upload extends Model
 {
     protected $fillable = ['partner_id', 'user_id', 'filename', 'status'];
+    protected $casts = ['sent_at' => 'datetime'];
 
     public function partner(): BelongsTo
     {

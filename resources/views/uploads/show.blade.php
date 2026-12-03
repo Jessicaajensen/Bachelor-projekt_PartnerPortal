@@ -12,6 +12,9 @@
     @if (session('success'))
         <p style="color: green;">{{ session('success') }}</p>
     @endif
+            @if (session('error'))
+        <p style="color: red;">{{ session('error') }}</p>
+    @endif
 
     <ul>
         <li>Skilletegn fundet: {{ $csv['delimiter'] === ';' ? 'semikolon' : 'komma' }}</li>
@@ -34,7 +37,16 @@
             {{ $counts['fejl'] }} har fejl,
             {{ $counts['advarsler'] }} har advarsler.
         </p>
-
+        @if ($upload->sent_at)
+            <p><strong>Sendt til Ditur {{ $upload->sent_at->format('d.m.Y H:i') }}. Filen kan ikke ændres.</strong></p>
+        @elseif ($counts['fejl'] === 0)
+            <form method="POST" action="{{ route('uploads.send', $upload->id) }}">
+                @csrf
+                <button type="submit">Send til Ditur</button>
+            </form>
+        @else
+            <p>Ret alle fejl for at kunne sende filen.</p>
+        @endif
         <p>
             @foreach (['alle' => 'Alle (' . count($csv['rows']) . ')', 'fejl' => 'Fejl (' . $counts['fejl'] . ')', 'advarsler' => 'Advarsler (' . $counts['advarsler'] . ')', 'klar' => 'Klar (' . $counts['klar'] . ')'] as $key => $label)
                 @if ($tab === $key)

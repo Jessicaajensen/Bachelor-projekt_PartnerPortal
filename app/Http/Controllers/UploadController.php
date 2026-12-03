@@ -93,7 +93,9 @@ class UploadController extends Controller
     }
 
         public function update($id, Request $request)
-    {
+    {           if ($upload->sent_at) {
+            abort(403, 'Filen er sendt og kan ikke ændres.');
+        }
         $upload = auth()->user()->partner->uploads()->findOrFail($id);
 
         $editable = ['sku', 'name', 'brand', 'ean', 'recommended_price'];
@@ -115,5 +117,33 @@ class UploadController extends Controller
         return redirect()
             ->route('uploads.show', ['id' => $upload->id, 'fane' => 'fejl'])
             ->with('success', 'Rettelserne er gemt.');
+    }
+        public function send($id, RowValidator $validator)
+    {
+        $upload = auth()->user()->partner->uploads()->findOrFail($id);
+
+        if ($upload->sent_at) {
+            return redirect()->route('uploads.show', $upload->id);
+        }
+
+        $rows = $upload->rows()->orderBy('row_number')->get()->pluck('data')->all();
+
+        $missing = count($rows) > 0 ? $validator->missingColumns(array_keys($rows[0])) : ['rows' => 'Ingen rækker'];
+        $issues = $validator->validateAll($rows);
+        $hasErrors = collect($issues)->flatten(1)->contains('level', 'error');
+
+        if (count($missing) > 0 || $hasErrors) {
+            return redirect()
+                ->route('uploads.show', $upload->id)
+                ->with('error', 'Filen kan ikke sendes, før alle fejl er rettet.');
+        }
+
+        $upload->status = 'sent';
+        $upload->sent_at = now();
+        $upload->save();
+
+        return redirect()
+            ->route('uploads.show', $upload->id)
+            ->with('success', 'Filen er sendt til Ditur.');
     }
 }
