@@ -80,7 +80,7 @@
                         @foreach ($visible as $index)
                             <tr>
                                 <td>{{ $index + 1 }}</td>
-                                <td>{{ ['fejl' => 'Fejl', 'advarsler' => 'Advarsel', 'klar' => 'Klar'][$status[$index]] }}</td>
+                                <td><span class="badge badge-{{ $status[$index] }}">{{ ['fejl' => 'Fejl', 'advarsler' => 'Advarsel', 'klar' => 'Klar'][$status[$index]] }}</span></td>
                                 @foreach ($csv['headers'] as $header)
                                     @php
                                         $cellIssues = collect($issues[$index])->where('field', $header);

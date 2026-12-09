@@ -7,7 +7,9 @@
     <link rel="stylesheet" href="/css/portal.css">
 </head>
 <body>
+    <main class="login kort">
     <h1>Log ind</h1>
+    <p class="undertitel">Partnerportal for leverandører</p>
 
     <form method="POST" action="/login">
         @csrf
@@ -16,7 +18,7 @@
             <label for="email">E-mail</label>
             <input type="email" id="email" name="email" value="{{ old('email') }}" required>
             @error('email')
-                <p>{{ $message }}</p>
+                <p class="melding melding-fejl">{{ $message }}</p>
             @enderror
         </div>
 
@@ -27,5 +29,6 @@
 
         <button type="submit">Log ind</button>
     </form>
+    </main>
 </body>
 </html>

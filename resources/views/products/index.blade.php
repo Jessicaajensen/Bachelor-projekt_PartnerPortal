@@ -9,6 +9,7 @@
 <body>
     @include('partials.menu')
     <h1>Produkter for {{ auth()->user()->partner->name }}</h1>
+    <p class="undertitel">Produkter, som Ditur har registreret hos jer.</p>
 
     <table border="1" cellpadding="6">
         <thead>
