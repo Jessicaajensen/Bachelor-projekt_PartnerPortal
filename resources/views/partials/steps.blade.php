@@ -1,17 +1,13 @@
 @php
     $steps = [1 => 'Upload fil', 2 => 'Ret og kontroller', 3 => 'Sendt til Ditur'];
 @endphp
-<nav aria-label="Trin i forløbet">
-    <p>
+<nav class="trin" aria-label="Trin i forløbet">
+    <ol>
         @foreach ($steps as $number => $label)
-            @if ($number === $current)
-                <strong aria-current="step">[Trin {{ $number }}: {{ $label }}]</strong>
-            @elseif ($number < $current)
-                Trin {{ $number }}: {{ $label }} (færdig)
-            @else
-                Trin {{ $number }}: {{ $label }}
-            @endif
-            @if (! $loop->last) &rarr; @endif
+            <li class="{{ $number < $current ? 'trin-faerdigt' : ($number === $current ? 'trin-aktuelt' : 'trin-kommer') }}" @if ($number === $current) aria-current="step" @endif>
+                <span class="trin-nummer" aria-hidden="true">{{ $number < $current ? '✓' : $number }}</span>
+                <span class="trin-tekst">{{ $label }}@if ($number < $current) <span class="skjult">(færdig)</span>@endif</span>
+            </li>
         @endforeach
-    </p>
+    </ol>
 </nav>

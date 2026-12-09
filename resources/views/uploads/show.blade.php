@@ -9,7 +9,7 @@
 <body>
     @include('partials.menu')
     <h1>Forhåndsvisning: {{ $upload->filename }}</h1>
-    @include('partials.steps', ['current' => $upload->sent_at ? 3 : 2])
+    @include('partials.steps', ['current' => $upload->sent_at ? 4 : 2])
 
     @if (session('success'))
         <p class="melding melding-ok">{{ session('success') }}</p>
@@ -49,17 +49,13 @@
         @else
             <p>Ret alle fejl for at kunne sende filen.</p>
         @endif
-        <p>
+        <nav class="faner" aria-label="Vis rækker">
             @foreach (['alle' => 'Alle (' . count($csv['rows']) . ')', 'fejl' => 'Fejl (' . $counts['fejl'] . ')', 'advarsler' => 'Advarsler (' . $counts['advarsler'] . ')', 'klar' => 'Klar (' . $counts['klar'] . ')'] as $key => $label)
-                @if ($tab === $key)
-                    <strong>[{{ $label }}]</strong>
-                @else
-                    <a href="{{ route('uploads.show', ['id' => $upload->id, 'fane' => $key]) }}">{{ $label }}</a>
-                @endif
+                <a href="{{ route('uploads.show', ['id' => $upload->id, 'fane' => $key]) }}" @if ($tab === $key) aria-current="page" @endif>{{ $label }}</a>
             @endforeach
-        </p>
+        </nav>
 
-        @if ($tab === 'fejl')
+        @if ($tab === 'fejl' && count($visible) > 0)
             <p>Ret værdierne i de røde felter, og tryk på Gem rettelser. Alle rettelser gemmes på én gang.</p>
         @endif
 
@@ -67,42 +63,46 @@
             @csrf
             @method('PUT')
 
-            <table border="1" cellpadding="6">
-                <thead>
-                    <tr>
-                        <th>Række</th>
-                        <th>Status</th>
-                        @foreach ($csv['headers'] as $header)
-                            <th>{{ $header }}</th>
-                        @endforeach
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($visible as $index)
+            @if (count($visible) === 0)
+                <p>{{ $tab === 'fejl' ? 'Ingen rækker har fejl.' : 'Ingen rækker i denne visning.' }}</p>
+            @else
+                <table border="1" cellpadding="6">
+                    <thead>
                         <tr>
-                            <td>{{ $index + 1 }}</td>
-                            <td>{{ ['fejl' => 'Fejl', 'advarsler' => 'Advarsel', 'klar' => 'Klar'][$status[$index]] }}</td>
+                            <th>Række</th>
+                            <th>Status</th>
                             @foreach ($csv['headers'] as $header)
-                                @php
-                                    $cellIssues = collect($issues[$index])->where('field', $header);
-                                    $hasError = $cellIssues->contains('level', 'error');
-                                    $color = $hasError ? '#fdd' : ($cellIssues->isNotEmpty() ? '#ffd' : 'transparent');
-                                @endphp
-                                <td style="background: {{ $color }};">
-                                    @if ($tab === 'fejl' && $hasError)
-                                        <input type="text" name="rows[{{ $rowIds[$index] }}][{{ $header }}]" value="{{ $csv['rows'][$index][$header] }}">
-                                    @else
-                                        {{ $csv['rows'][$index][$header] }}
-                                    @endif
-                                    @foreach ($cellIssues as $issue)
-                                        <div><small>{{ $issue['message'] }}. {{ $issue['suggestion'] }}</small></div>
-                                    @endforeach
-                                </td>
+                                <th>{{ $header }}</th>
                             @endforeach
                         </tr>
-                    @endforeach
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        @foreach ($visible as $index)
+                            <tr>
+                                <td>{{ $index + 1 }}</td>
+                                <td>{{ ['fejl' => 'Fejl', 'advarsler' => 'Advarsel', 'klar' => 'Klar'][$status[$index]] }}</td>
+                                @foreach ($csv['headers'] as $header)
+                                    @php
+                                        $cellIssues = collect($issues[$index])->where('field', $header);
+                                        $hasError = $cellIssues->contains('level', 'error');
+                                        $color = $hasError ? '#fdd' : ($cellIssues->isNotEmpty() ? '#ffd' : 'transparent');
+                                    @endphp
+                                    <td style="background: {{ $color }};">
+                                        @if ($tab === 'fejl' && $hasError)
+                                            <input type="text" name="rows[{{ $rowIds[$index] }}][{{ $header }}]" value="{{ $csv['rows'][$index][$header] }}">
+                                        @else
+                                            {{ $csv['rows'][$index][$header] }}
+                                        @endif
+                                        @foreach ($cellIssues as $issue)
+                                            <div><small>{{ $issue['message'] }}. {{ $issue['suggestion'] }}</small></div>
+                                        @endforeach
+                                    </td>
+                                @endforeach
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            @endif
 
             @if ($tab === 'fejl' && count($visible) > 0)
                 <p><button type="submit">Gem rettelser</button></p>

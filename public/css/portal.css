@@ -39,17 +39,65 @@ a:hover { text-decoration: underline; }
 ul { padding-left: 20px; color: var(--muted); }
 
 /* Trinindikator */
-nav[aria-label="Trin i forløbet"] p {
-    display: inline-block;
-    margin: 0 0 16px;
-    padding: 8px 18px;
+.trin { margin: 0 0 20px; }
+.trin ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.trin li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 18px 6px 8px;
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 100px;
     color: var(--muted);
     font-size: 14px;
 }
-nav[aria-label="Trin i forløbet"] strong { color: var(--primary); font-weight: 700; }
+.trin li:not(:last-child)::after {
+    content: "→";
+    margin-left: 6px;
+    color: #9aa6b8;
+}
+.trin-nummer {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border: 2px solid #9aa6b8;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 700;
+}
+.trin li.trin-aktuelt {
+    border-color: var(--primary);
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+.trin-aktuelt .trin-nummer {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+}
+.trin-faerdigt .trin-nummer {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+    color: var(--ok);
+}
+.skjult {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
 
 /* Knapper */
 button {
@@ -153,12 +201,11 @@ input[type="file"]::file-selector-button {
 }
 .menu-partner {
     margin-right: 8px;
-    padding: 6px 14px;
-    background: var(--primary-soft);
-    border-radius: 100px;
-    color: var(--primary-dark);
+    padding: 6px 16px 6px 12px;
+    border-right: 1px solid var(--border);
+    color: var(--muted);
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
 }
 .menu a {
     padding: 6px 14px;
@@ -180,3 +227,26 @@ input[type="file"]::file-selector-button {
     font-weight: 500;
 }
 .menu button:hover { background: #eef1f6; color: var(--text); }
+
+/* Faner (filtrering af rækker) */
+.faner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 16px 0;
+}
+.faner a {
+    padding: 6px 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    color: var(--text);
+    font-weight: 500;
+}
+.faner a:hover { background: #eef1f6; text-decoration: none; }
+.faner a[aria-current="page"] {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    font-weight: 700;
+}
