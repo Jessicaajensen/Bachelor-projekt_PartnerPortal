@@ -83,7 +83,7 @@ class RowValidator
 
         foreach (self::REQUIRED as $field => $label) {
             $rules[] = fn (array $row) => trim($row[$field] ?? '') === ''
-                ? $this->error($field, $label . ' mangler', 'Udfyld ' . $label . ' i filen og upload igen.')
+                ? $this->error($field, $label . ' mangler', 'Udfyld ' . $label . ' i feltet, og tryk på Gem rettelser.')
                 : null;
         }
 
