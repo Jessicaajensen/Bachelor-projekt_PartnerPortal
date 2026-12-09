@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="/css/portal.css">
 </head>
 <body>
+    @include('partials.menu')
     <h1>{{ $product->name }}</h1>
 
     <p><a href="{{ route('products.index') }}">Tilbage til produktlisten</a></p>

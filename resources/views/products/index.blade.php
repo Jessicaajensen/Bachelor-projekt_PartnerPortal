@@ -7,9 +7,8 @@
     <link rel="stylesheet" href="/css/portal.css">
 </head>
 <body>
+    @include('partials.menu')
     <h1>Produkter for {{ auth()->user()->partner->name }}</h1>
-
-    <p><a href="/">Tilbage til forsiden</a></p>
 
     <table border="1" cellpadding="6">
         <thead>

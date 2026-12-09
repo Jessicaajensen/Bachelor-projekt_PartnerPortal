@@ -7,10 +7,9 @@
     <link rel="stylesheet" href="/css/portal.css">
 </head>
 <body>
+    @include('partials.menu')
     <h1>Upload produktfil for {{ auth()->user()->partner->name }}</h1>
     @include('partials.steps', ['current' => 1])
-
-    <p><a href="/">Tilbage til forsiden</a></p>
 
     @if (session('success'))
         <p class="melding melding-ok">{{ session('success') }}</p>

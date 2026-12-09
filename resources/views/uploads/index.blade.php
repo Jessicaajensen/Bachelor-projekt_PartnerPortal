@@ -7,9 +7,8 @@
     <link rel="stylesheet" href="/css/portal.css">
 </head>
 <body>
+    @include('partials.menu')
     <h1>Mine uploads</h1>
-
-    <p><a href="{{ route('uploads.create') }}">Upload en ny fil</a> | <a href="/">Forsiden</a></p>
 
     <table border="1" cellpadding="6">
         <thead>
