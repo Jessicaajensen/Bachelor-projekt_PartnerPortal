@@ -6,6 +6,7 @@
 </head>
 <body>
     <h1>Upload produktfil for {{ auth()->user()->partner->name }}</h1>
+    @include('partials.steps', ['current' => 1])
 
     <p><a href="/">Tilbage til forsiden</a></p>
 
