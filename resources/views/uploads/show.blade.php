@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <title>Forhåndsvisning af upload</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/css/portal.css">
 </head>
 <body>
     <h1>Forhåndsvisning: {{ $upload->filename }}</h1>
@@ -11,10 +13,10 @@
         <p><a href="{{ route('uploads.create') }}">Upload en ny fil</a> | <a href="{{ route('uploads.index') }}">Mine uploads</a> | <a href="/">Forsiden</a></p>
 
     @if (session('success'))
-        <p style="color: green;">{{ session('success') }}</p>
+        <p class="melding melding-ok">{{ session('success') }}</p>
     @endif
             @if (session('error'))
-        <p style="color: red;">{{ session('error') }}</p>
+        <p class="melding melding-fejl">{{ session('error') }}</p>
     @endif
 
     <ul>
@@ -23,7 +25,7 @@
     </ul>
 
     @if (count($missing) > 0)
-        <h2 style="color: red;">Filen kan ikke bruges endnu</h2>
+        <h2 class="melding melding-fejl">Filen kan ikke bruges endnu</h2>
         <p>Filen mangler disse kolonner:</p>
         <ul>
             @foreach ($missing as $field => $label)
