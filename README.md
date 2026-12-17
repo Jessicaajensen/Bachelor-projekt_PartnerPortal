@@ -80,9 +80,9 @@ Testpersonerne brugte `prototype-v1`. Den nuværende og afleverede version er `p
 
 ## Begrænsninger
 
-Det er en prototype og ikke et produkt i drift. Den tager kun imod CSV, afsendelsen er ikke koblet til Diturs PIM-system, databasen er SQLite, og tilgængeligheden har kendte mangler, som er beskrevet i rapporten (kapitel 8 og bilag E). Valideringsreglerne ligger i prototypen, men hører til i PIM.
+Det er en prototype og ikke et produkt i drift. Den tager kun imod CSV, forhåndsvisningen viser højst de første 100 rækker ad gangen, rettelser kan kun laves under fanen Fejl, afsendelsen er ikke koblet til Diturs PIM-system, databasen er SQLite, og tilgængeligheden har kendte mangler, som er beskrevet i rapporten (kapitel 8 og bilag E). Valideringsreglerne ligger i prototypen, men hører til i PIM.
 
 ## Arbejdsregler
 
-- En branch pr. opgave, opkaldt efter opgaven (fx 2-3-login), som flettes ind i main, når opgaven er færdig og testene kører.
+- Jeg arbejder alene og bruger kun branchen main. Versionerne er mærket med tags (prototype-v1, -v2 og -v3).
 - Små commits med korte beskrivelser. Der lægges aldrig rigtige data eller .env i nogen commit.
