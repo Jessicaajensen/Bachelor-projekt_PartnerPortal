@@ -14,6 +14,13 @@ class UploadController extends Controller
         return view('uploads.create');
     }
 
+    /*
+     * NOTE: Her er funktionen der kører, når en leverandør klikker på "Upload".
+     * Den er koblet til ruten POST /upload (se routes/web.php).
+     * Den tjekker at filen er en CSV på højst 5 MB, opretter en upload, der hører til
+     * leverandørens eget partner-id, gemmer filen og sender leverandøren videre til
+     * forhåndsvisningen (show), hvor filen bliver læst og valideret.
+     */
     public function store(Request $request)
     {
         $request->validate([

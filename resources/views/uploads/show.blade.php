@@ -82,6 +82,16 @@
                                 <td>{{ $index + 1 }}</td>
                                 <td><span class="badge badge-{{ $status[$index] }}">{{ ['fejl' => 'Fejl', 'advarsler' => 'Advarsel', 'klar' => 'Klar'][$status[$index]] }}</span></td>
                                 @foreach ($csv['headers'] as $header)
+                                    {{--
+                                        NOTE: Her er styling af fejl i cellerne, med WCAG i tankerne.
+                                        - Farve er aldrig den eneste markering (WCAG 1.4.1): hver række har et
+                                          tekstmærke ("Fejl", "Advarsel", "Klar"), og fejlteksten står i cellen.
+                                        - Fejlteksten har en konkret besked og et forslag til hvad brugeren skal gøre.
+                                        - Baggrunden er #fdd (fejl) og #ffd (advarsel). Fejlteksten bruger farven
+                                          #7f1d1d (se "td small" i public/css/portal.css), som har en kontrast på 7,9:1
+                                          på fejlbaggrunden, så kravet om mindst 4,5:1 (WCAG 1.4.3) er opfyldt.
+                                        - Faner og tabel kan bruges med tastatur, og fokusmarkeringen er synlig.
+                                    --}}
                                     @php
                                         $cellIssues = collect($issues[$index])->where('field', $header);
                                         $hasError = $cellIssues->contains('level', 'error');

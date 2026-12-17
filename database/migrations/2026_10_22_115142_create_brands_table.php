@@ -1,5 +1,14 @@
 <?php
 
+/*
+ * NOTE: Tabellen brands.
+ * Denne migration er genereret med en terminal-kommando, som jeg har fået af Claude
+ * (jeg brugte Claude til at give mig terminal-kommandoerne til at oprette filerne).
+ * Kommandoen i terminalen:
+ *
+ *     php artisan make:migration create_brands_table
+ */
+
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;

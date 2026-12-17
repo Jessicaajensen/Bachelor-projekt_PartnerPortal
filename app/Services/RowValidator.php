@@ -4,6 +4,10 @@ namespace App\Services;
 
 class RowValidator
 {
+    /*
+     * NOTE: Her defineres hvilke felter der er påkrævede, og hvad de hedder i fejlbeskederne.
+     * Feltnavnet (fx 'ean') er det samme som kolonnenavnet i CSV-filen.
+     */
     private const REQUIRED = [
         'sku' => 'Varenummer (SKU)',
         'name' => 'Produktnavn',
@@ -142,11 +146,20 @@ class RowValidator
         return $rules;
     }
 
+    /*
+     * NOTE: Her er fejlkoden defineret. Alle fejl i prototypen bygges gennem denne ene funktion,
+     * så alle fejl får level = 'error' og de samme fire felter:
+     * field (hvilken kolonne), message (hvad der er galt), suggestion (hvad leverandøren skal gøre)
+     * og level (error eller warning).
+     * Visningen i uploads/show.blade.php bruger 'level' til at farve cellen og 'field' til at
+     * placere fejlen i den rigtige celle (se styling-noten dér og i public/css/portal.css).
+     */
     private function error(string $field, string $message, string $suggestion): array
     {
         return ['level' => 'error', 'field' => $field, 'message' => $message, 'suggestion' => $suggestion];
     }
 
+    // NOTE: Samme opbygning som error(), men med level = 'warning' (gul i stedet for rød).
     private function warning(string $field, string $message, string $suggestion): array
     {
         return ['level' => 'warning', 'field' => $field, 'message' => $message, 'suggestion' => $suggestion];
